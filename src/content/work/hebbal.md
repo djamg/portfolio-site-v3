@@ -5,6 +5,7 @@ summary: An eight-minute documentary by Bengawalk about the Hebbal flyover and t
 listTitle: Hebbal documentary
 vertical: production
 order: 6
+date: May 2026
 link:
   label: Watch it on YouTube
   href: https://www.youtube.com/watch?v=YSPqEVqn5iw

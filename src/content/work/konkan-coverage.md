@@ -4,7 +4,7 @@ headline: "53 minutes without signal on the Konkan Railway"
 summary: I logged Airtel 4G on the train from Madgaon towards Mumbai. 33 dead zones, and the longest was 53 minutes.
 vertical: experiments
 order: 1
-date: 16 October 2026
+date: October 2026
 status: Live
 built: [JavaScript, Leaflet, SVG]
 link:

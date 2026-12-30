@@ -4,7 +4,8 @@ headline: "A photobooth that prints stickers, for rent"
 summary: Press the button, pose, get a 62 mm sticker. You can rent it.
 vertical: hardware
 order: 2
-pin: 3
+date: May 2026
+pin: 4
 status: Working. You can rent it.
 built: [Raspberry Pi, Node.js, Brother label printer, Razorpay UPI, Relay lighting]
 cover: ../../assets/photobooth.jpg

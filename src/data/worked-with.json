@@ -1,15 +1,15 @@
 [
-  { "id": "devcon", "name": "Devcon - Ethereum Foundation", "url": "https://devcon.org/", "title": "Technical producer", "logo": "ethereum-foundation.svg", "dark": true, "project": "devcon", "projectLabel": "What I did", "back": "For" },
-  { "id": "ather", "name": "Ather", "url": "https://www.atherenergy.com/", "title": "Vendor", "logo": "ather.png", "project": "photobooth", "back": "Supplied to" },
-  { "id": "devfolio", "name": "Devfolio", "url": "https://devfolio.co/", "title": "Consultant", "logo": "devfolio.png", "project": "blocktrain", "more": ["blocktrain-2"], "back": "Run by" },
-  { "id": "aws", "name": "AWS", "url": "https://aws.amazon.com/", "title": "Vendor", "logo": "aws.svg" },
-  { "id": "hasgeek", "name": "Hasgeek", "url": "https://hasgeek.com/", "title": "Software engineer", "logo": "hasgeek.svg" },
+  { "id": "devcon", "did": ["Helped the conference with networking, live streaming and other things", "Built two tools for the crew: NetPal and Print Desk"], "name": "Devcon - Ethereum Foundation", "url": "https://devcon.org/", "title": "Technical producer", "logo": "ethereum-foundation.svg", "dark": true, "project": "devcon", "projectLabel": "What I did", "back": "For" },
+  { "id": "ather", "did": ["Supplied the photobooth for Ather Community Day"], "name": "Ather", "url": "https://www.atherenergy.com/", "title": "Vendor", "logo": "ather.png", "project": "photobooth", "back": "Supplied to" },
+  { "id": "devfolio", "did": ["Helped host BlockTrain 1.0", "Worked on BlockTrain 2.0: feasibility, permissions, tickets and the coverage map", "DJed the sundowner after their hardware workshop"], "name": "Devfolio", "url": "https://devfolio.co/", "title": "Consultant", "logo": "devfolio.png", "project": "blocktrain", "more": ["blocktrain-2"], "back": "Run by" },
+  { "id": "aws", "did": ["Supplied the photobooth"], "name": "AWS", "url": "https://aws.amazon.com/", "title": "Vendor", "logo": "aws.svg", "project": "photobooth", "back": "Supplied to" },
+  { "id": "hasgeek", "did": ["Wrote code as a software engineer", "Helped put together the AV cube, a box of AV gear for Rootconf", "Built add-ons for the Cloud Cube"], "name": "Hasgeek", "url": "https://hasgeek.com/", "title": "Software engineer", "logo": "hasgeek.svg" },
   { "id": "science-gallery", "name": "Science Gallery Bengaluru", "url": "https://bengaluru.sciencegallery.com/", "logo": "science-gallery.webp" },
   { "id": "ethdenver", "name": "ETHDenver", "url": "https://ethdenver.com/", "logo": "ethdenver.png", "dark": true },
-  { "id": "embassy", "name": "Embassy Group", "url": "https://embassygroup.com/", "title": "Installation", "logo": "embassy.svg", "dark": true },
-  { "id": "clarks-inn", "name": "Clark's Inn", "url": "https://www.theclarkshotels.com/", "title": "WiFi setup", "logo": "clarks-inn.png" },
+  { "id": "embassy", "did": ["Made an installation for them"], "name": "Embassy Group", "url": "https://embassygroup.com/", "title": "Installation", "logo": "embassy.svg", "dark": true },
+  { "id": "clarks-inn", "did": ["Set up the WiFi at the hotel"], "name": "Clark's Inn", "url": "https://www.theclarkshotels.com/", "title": "WiFi setup", "logo": "clarks-inn.png" },
   { "id": "bengawalk", "name": "Bengawalk", "url": "https://bengawalk.com/", "project": "metro-navigation", "more": ["hebbal"], "back": "Made with" },
   { "id": "craftech360", "name": "Craftech360", "url": "https://craftech360.com/", "logo": "craftech360.png", "dark": true },
   { "id": "mini-bar", "name": "Mini Bar", "title": "Installation", "project": "bathroom-nightclub", "back": "It's at" },
-  { "id": "nodeshed", "name": "Nodeshed", "title": "Installation" }
+  { "id": "nodeshed", "did": ["Showed an installation at their exhibit"], "name": "Nodeshed", "title": "Installation" }
 ]

@@ -4,6 +4,7 @@ headline: "Taking Edge City to Devcon by train"
 summary: Goa to Mumbai. Around 100 people rode from one event to the next, with no hackathon this time. I helped with the feasibility, permissions and tickets, a map of the phone signal, and even the seat covers.
 vertical: production
 order: 5
+date: November 2026
 beside: blocktrain
 link:
   label: Read Devfolio's story

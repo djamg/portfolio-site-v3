@@ -7,7 +7,7 @@ import Links from '../../components/Links.astro';
 import Masthead from '../../components/Masthead.astro';
 import Route from '../../components/Route.astro';
 import Story from '../../components/Story.astro';
-import { peopleFor } from '../../people';
+import { hasPage, page, peopleFor } from '../../people';
 import { everything, find, headline, inVertical, madeFor, name, partsOf, verticals } from '../../work';
 
 export function getStaticPaths() {
@@ -52,7 +52,7 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
         {(data.status || data.built.length > 0 || data.link || peopleFor(entry.id).length > 0) && (
           <div class="box">
             {data.link && <p><a href={data.link.href}>{data.link.label}</a></p>}
-            {peopleFor(entry.id).map((p) => <p>{p.back} <a href={`/#${p.id}`}>{p.backName ?? p.name}</a>.</p>)}
+            {peopleFor(entry.id).map((p) => <p>{p.back} <a href={hasPage(p) ? page(p) : `/#${p.id}`}>{p.backName ?? p.name}</a>.</p>)}
             {data.press.length > 0 && <p>Written about in {data.press.map((a, i) => <>{i > 0 && ' and '}<a href={a.href}>{a.label}</a></>)}.</p>}
             {data.status && <p>{data.status}</p>}
             {data.built.length > 0 && <p>Made with {data.built.join(', ')}.</p>}

@@ -4,6 +4,7 @@ headline: "The GO key that says what it's about to do"
 summary: A keyboard for running shows in QLab. Each key has a small screen, so GO tells you what it is about to do. PANIC only works if you hold it.
 vertical: production
 order: 2
+date: November 2026
 status: Working
 built: [LilyGO T-Keyboard S3 Pro, Arduino, Python, OSC, QLab]
 visual: keys

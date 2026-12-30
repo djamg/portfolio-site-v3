@@ -5,6 +5,7 @@ summary: A round screen that shows a spinning record and controls the music on m
 listTitle: A turntable the size of a watch
 vertical: experiments
 order: 3
+date: July 2026
 status: Experiments
 built: [ESP32-S3, LVGL, Bluetooth LE, Arduino]
 ---

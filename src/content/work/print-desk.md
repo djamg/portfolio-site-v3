@@ -5,6 +5,7 @@ summary: A web page that lets event staff print from their phones. No drivers an
 listTitle: Print Desk
 vertical: production
 order: 2
+date: November 2026
 partOf: devcon
 status: Built for Devcon
 built: [Go, Windows, HTML]

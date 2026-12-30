@@ -4,7 +4,8 @@ headline: "Press the button and the bathroom turns into a nightclub"
 summary: Press the button in a bar's bathroom in Indiranagar and the lights drop and a song plays. Videos of it have passed 5 million views on Instagram.
 vertical: hardware
 order: 1
-pin: 2
+date: April 2026
+pin: 3
 status: v1 is at the bar. v2 is on my bench.
 built: [ESP32, DFPlayer Mini, KiCad, PlatformIO, 3D printing]
 press:

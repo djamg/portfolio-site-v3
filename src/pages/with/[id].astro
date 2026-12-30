@@ -1,0 +1,61 @@
+---
+// One page per logo in "Worked with": everything done for them.
+import Base from '../../layouts/Base.astro';
+import Links from '../../components/Links.astro';
+import Masthead from '../../components/Masthead.astro';
+import Story from '../../components/Story.astro';
+import { clients, hasPage, logo, page, worksFor } from '../../people';
+
+export function getStaticPaths() {
+  return clients.filter(hasPage).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const img = logo(p);
+const works = worksFor(p);
+const others = clients.filter((c) => c.id !== p.id && hasPage(c));
+---
+<Base title={`${p.name} - Amogh Aradhya`} description={`What Amogh Aradhya worked on with ${p.name}.`}>
+  <div class="paper">
+    <Masthead />
+    <main id="main" class="page">
+      <article>
+        <h1>{p.name}</h1>
+        <p class="where">{p.title && <><b>{p.title}</b>, in </>}<a href={`/#${p.id}`}>Worked with</a></p>
+        {p.did && <ul class="did">{p.did.map((d) => <li>{d}</li>)}</ul>}
+        {works.length > 0 && <div class="cols done" style={works.length === 1 && '--n:1'}>{works.map((w) => <Story e={w} as="h2" parts />)}</div>}
+      </article>
+      <aside>
+        {(img || p.url) && (
+          <div class="box">
+            {img && <div class:list={['tile', { dark: p.dark }]}><img src={img.src} width={img.width} height={img.height} alt="" /></div>}
+            {p.url && <p><a href={p.url}>Their website</a></p>}
+          </div>
+        )}
+        <div class="more">
+          <h2>Also worked with</h2>
+          {others.map((o) => <p><a href={page(o)}>{o.name}</a></p>)}
+        </div>
+      </aside>
+    </main>
+    <footer class="head"><p>I'm on <Links />.</p></footer>
+  </div>
+</Base>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.2rem; padding: 1.6rem 0 2.4rem; }
+  aside { border-left: 1px solid; padding-left: 1.1rem; }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+  .where { margin: 0.9rem 0 1.2rem; padding-bottom: 0.7rem; border-bottom: 1px solid; }
+  .did { padding-left: 1.2rem; margin: 0 0 1.4rem; font-size: 1.25rem; line-height: 1.45; }
+  .did li { margin-bottom: 0.35rem; }
+  .did:not(:last-child) { padding-bottom: 1.1rem; border-bottom: 1px solid; list-style-position: inside; padding-left: 0; }
+  .done { --n: 2; }
+  .box { border: 1px solid; padding: 0.8rem 0.9rem; margin-bottom: 1.6rem; }
+  .tile { height: 7rem; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; background: var(--tile); }
+  .tile.dark { background: var(--tile-dark); }
+  .tile img { min-width: 0; width: 10rem; height: 100%; object-fit: contain; }
+  .tile + p { margin-top: 0.6rem; }
+  .more h2 { font-size: 1.25rem; line-height: 1.2; border-top: 4px solid; padding-top: 0.5rem; }
+  .more p { padding: 0.6rem 0; border-bottom: 1px solid; line-height: 1.35; }
+  @media (max-width: 1000px) { .page { grid-template-columns: minmax(0, 1fr); } aside { border-left: 0; padding-left: 0; } }
+  @media (max-width: 640px) { .done { --n: 1; } }
+</style>

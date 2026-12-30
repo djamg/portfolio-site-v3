@@ -19,7 +19,7 @@ const [lead, ...top] = pinned;
     <main id="main">
       <div class="cols top">
         <Story e={lead} size="lead" as="h2" parts />
-        {top.map((e, i) => <Story e={e} size={i === 0 ? 'big' : 'side'} as="h2" />)}
+        {top.map((e, i) => <Story e={e} size={i === 2 ? 'side' : 'big'} as="h2" parts />)}
       </div>
 
       {verticals.map(({ id, data }) => {
@@ -28,7 +28,7 @@ const [lead, ...top] = pinned;
         return (
           <section class="head">
             <h2><a href={`/${id}/`}>{data.title}</a></h2>
-            <p>{data.line}{onTop.length > 0 && <> Also here: {onTop.map((e, i) => <>{i > 0 && ' and '}<a href={`/work/${e.id}/`}>{name(e)}</a></>)}.</>}</p>
+            <p>{data.line}{onTop.length > 0 && <> Also here: {onTop.map((e, i) => <>{i > 0 && (i === onTop.length - 1 ? ' and ' : ', ')}<a href={`/work/${e.id}/`}>{name(e)}</a></>)}.</>}</p>
             <div class:list={['cols', data.layout, { feature: data.layout === 'half' }]} style={`--r:${Math.max(1, rest.length + data.also.length + (data.photo ? 1 : 0) - 2)}`}>
               {rest.map((e, i) => (
                 <>
@@ -75,10 +75,12 @@ const [lead, ...top] = pinned;
   #worked-with, .places { padding-bottom: 2.2rem; }
   .ads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 640px) { .ads { grid-template-columns: minmax(0, 1fr); } }
-  /* Two columns: Devcon and the third pin on the left, the second pin on the right. */
-  @media (min-width: 1001px) {
-    .top { --n: 2; grid-template-rows: auto 1fr; }
-    .top > :global(:nth-child(2)) { grid-area: 1 / 2 / 3 / 3; }
+  /* Two columns that end at their own height: pins 1 and 4 on the left, 2 and 3 on the right. */
+  @media (min-width: 641px) {
+    .top { --n: 2; grid-template-rows: auto 1fr auto; }
+    .top > :global(:nth-child(1)) { grid-area: 1 / 1 / 3 / 2; }
+    .top > :global(:nth-child(2)) { grid-area: 1 / 2; }
+    .top > :global(:nth-child(3)) { grid-area: 2 / 2 / 4 / 3; }
+    .top > :global(:nth-child(4)) { grid-area: 3 / 1; }
   }
-  @media (min-width: 641px) and (max-width: 1000px) { .top > :global(:first-child) { grid-column: 1 / -1; } }
 </style>

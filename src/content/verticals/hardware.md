@@ -4,9 +4,9 @@ line: Interactive things for bars, venues and events, and a photobooth you can r
 order: 2
 layout: half
 photo:
-  src: ../../assets/board-real.jpg
-  alt: A hand holding a green circuit board with a black power module, relays, resistors and screw terminals
-  caption: My first circuit board, for v2 of the bathroom.
+  src: ../../assets/disco-box.jpg
+  alt: A blue box with a yellow lid and a big red button, wired to a pair of small speakers
+  caption: The new box for the bathroom.
   links:
     - { label: Bathroom Nightclub, href: /work/bathroom-nightclub/ }
 also:

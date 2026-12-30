@@ -30,7 +30,9 @@ One Markdown file each in `src/content/work/`. Copy an existing one.
 
 Edit `src/data/worked-with.json` and `src/data/residencies.json`. Only `id` and `name` are required.
 
-- `url`: their website, linked from the name
+- `did`: what you did for them, one line each. With this or a `project`, a client gets a page of their own
+  at `/with/<id>/`, and the logo links there. Without either, the logo links to their website.
+- `url`: their website
 - `title`: your role, or a short note
 - `logo`: a file in `src/assets/logos/`. Without one, the name is shown as text.
 - `dark: true`: a dark tile, for logos that only come in white

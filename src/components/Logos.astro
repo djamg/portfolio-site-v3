@@ -1,6 +1,6 @@
 ---
-// Names link to the organisation, project names link to the project page.
-import { logo, type Person } from '../people';
+// Names link to the page about the work, or to the organisation when there is no page. Project names link to the project.
+import { hasPage, logo, page, type Person } from '../people';
 import { find, name } from '../work';
 interface Props { people: Person[]; cols?: number }
 const list = Astro.props.people.map((p) => {
@@ -11,20 +11,20 @@ const list = Astro.props.people.map((p) => {
     if (!w) throw new Error(`${p.name}: no project called "${id}"`);
     return w;
   });
-  return { ...p, img: logo(p), work: project, others: more };
+  return { ...p, href: hasPage(p) ? page(p) : p.url, img: logo(p), work: project, others: more };
 });
 ---
 <ul class="logos" style={`--cols:${Astro.props.cols ?? 4}`}>
   {list.map((p) => {
-    const Tile = p.url ? 'a' : 'div';
+    const Tile = p.href ? 'a' : 'div';
     // The logo repeats the link under it, so screen readers skip it. A name on its own is the link.
-    const link = p.url ? (p.img ? { href: p.url, tabindex: -1, 'aria-hidden': 'true' } : { href: p.url }) : {};
+    const link = p.href ? (p.img ? { href: p.href, tabindex: -1, 'aria-hidden': 'true' } : { href: p.href }) : {};
     return (
       <li id={p.id}>
         <Tile class:list={['logo', { dark: p.dark }]} {...link}>
           {p.img ? <img src={p.img.src} width={p.img.width} height={p.img.height} alt="" loading="lazy" /> : <strong>{p.name}</strong>}
         </Tile>
-        {p.img && <p class="who">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</p>}
+        {p.img && <p class="who">{p.href ? <a href={p.href}>{p.name}</a> : p.name}</p>}
         {p.title && <p>{p.title}</p>}
         {p.work && <p><a href={`/work/${p.work.id}/`}>{p.projectLabel ?? name(p.work)}</a></p>}
         {p.others.map((w) => <p><a href={`/work/${w.id}/`}>{name(w)}</a></p>)}

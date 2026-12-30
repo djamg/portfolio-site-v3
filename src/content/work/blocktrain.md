@@ -4,6 +4,7 @@ headline: "A hackathon on a moving train"
 summary: Bengaluru to Delhi. 45 people spent 36 hours building projects on board. I helped host it with Devfolio, worked on the planning and operations, and DJed at night.
 vertical: production
 order: 4
+date: September 2025
 link:
   label: Read Devfolio's story
   href: https://devfolio.co/blog/we-turned-a-train-into-indias-first-moving-web3-hackathon-and-it-was-beautifully-chaotic/

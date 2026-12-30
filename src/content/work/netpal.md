@@ -4,6 +4,7 @@ headline: "It chimes when someone complains about the WiFi"
 summary: A pocket WiFi tester for the network team.
 vertical: production
 order: 1
+date: November 2026
 partOf: devcon
 status: Built for Devcon
 built: [ESP32-S3, Arduino, Google Apps Script, Python]

@@ -4,6 +4,7 @@ headline: "A clock that counts down to whatever's next"
 summary: A desk timer that follows my Google Calendar. When someone invites me to a meeting, it starts counting down.
 vertical: experiments
 order: 4
+date: June 2021
 built: [ESP8266, LED matrix, Google Apps Script, Firebase, Flask, 3D printing]
 link:
   label: See the code on GitHub

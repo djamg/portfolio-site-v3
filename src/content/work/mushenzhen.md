@@ -1,13 +1,15 @@
 ---
 title: MuShenzhen
-headline: "My first circuit board tripped the wall sockets"
-listTitle: My first circuit board
-summary: Three weeks in Shenzhen with a city full of makers. I soldered my first board, tripped the power, found the loose wire and showed it at a demo day.
+headline: "Hardware - Idea to product in 3 days"
+listTitle: Idea to product in 3 days
+summary: I spent three weeks in Shenzhen finding out how fast an idea can become a real product. My first circuit board came out of it. It also tripped the wall sockets.
 vertical: hardware
 order: 4
+date: December 2026
+pin: 1
 built: [KiCad, JLCPCB, 3D printing]
 link:
-  label: See the post from that day
+  label: See the post from the day it arrived
   href: https://x.com/AmoghAmg/status/2131453100238221776
 cover: ../../assets/board-real.jpg
 coverAlt: A hand holding a green circuit board with a black power module, relays, resistors and screw terminals
@@ -19,18 +21,46 @@ gallery:
   - src: ../../assets/board-soldering.jpg
     alt: Someone leaning in close to solder a green circuit board
     caption: "Soldering."
-  - src: ../../assets/board-diamond.jpg
-    alt: A diamond-shaped green circuit board with a small screen showing a QR code and three white keys
-    caption: "My second board."
+  - src: ../../assets/sz-powerhouse.jpg
+    alt: A packed room of people seen from the front of the room
+    caption: "Demo night at Powerhouse."
   - src: ../../assets/disco-demo.jpg
     alt: A table with a yellow box, a red button and a glowing disco light, and a visitor standing beside it
-    caption: "The bathroom disco at Demo Day."
+    caption: "The disco at MuShenzhen's Demo Day."
+  - src: ../../assets/sz-seeed.jpg
+    alt: Visitors in pink coats walking in under a green Seeed Studio sign
+    caption: "Seeed Studio."
+  - src: ../../assets/sz-m5stack.jpg
+    alt: Hands working on a row of small devices with screens on a green workbench
+    caption: "M5Stack."
+  - src: ../../assets/sz-batteries.jpg
+    alt: Pink battery cells laid out along a green production line
+    caption: "Lithium cells on the line."
+  - src: ../../assets/sz-badge.jpg
+    alt: A hand holding a small pink device with AMG on its screen, in front of a crowd
+    caption: "My badge from Maker Faire."
 ---
 
-MuShenzhen is a pop-up city for people who make things. I went to learn how to design circuit boards.
+MuShenzhen is a pop-up city for people who make things. I went with one question: how quickly can you go from an idea, or just a prompt, to a product you can hold?
 
-My first one was the v2 board for [Bathroom Nightclub](/work/bathroom-nightclub/). I ordered it from JLCPCB and soldered it when it came. The first time I plugged it in, a loose wire tripped the wall sockets.
+About 3 days, it turns out.
 
-After that I showed my project at a demo night at Powerhouse, printed a box for the board, and made a second one, shaped like a diamond, with a small screen and three keys. The disco was up and running for the final Demo Day.
+## The board
 
-In between there were visits to Seeed Studio, M5Stack, Tencent and a few factories.
+I tried it on v2 of [Bathroom Nightclub](/work/bathroom-nightclub/). Claude generated the schematic, layout and firmware, and Gemini checked them. I decided which one to trust, then ordered the board from JLCPCB.
+
+It was my first circuit board. I soldered it the day it arrived and plugged it in, and a loose wire tripped the wall sockets. With that fixed, I 3D printed a box for it.
+
+## The factories
+
+In between, I went to see how things get made in larger numbers:
+
+- NextPCB, who make circuit boards
+- Seeed Studio and M5Stack, who make the modules a lot of prototypes start from
+- EPT, who make lithium batteries
+
+I also went to Maker Faire Shenzhen and made myself a badge.
+
+## The demos
+
+I showed the project to a full room at Powerhouse, an incubator in Shenzhen. By MuShenzhen's own Demo Day, people could press the button themselves.

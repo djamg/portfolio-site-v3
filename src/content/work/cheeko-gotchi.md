@@ -6,6 +6,7 @@ more: "There are ten example apps, including a weather node, a focus timer and a
 listTitle: Cheeko Gotchi developer kit
 vertical: hardware
 order: 5
+date: July 2026
 status: Active
 built: [ESP32-S3, Arduino, LVGL, MicroPython, Python]
 ---
