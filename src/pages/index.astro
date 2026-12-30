@@ -1,0 +1,84 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Logos from '../components/Logos.astro';
+import Masthead from '../components/Masthead.astro';
+import Photo from '../components/Photo.astro';
+import Story from '../components/Story.astro';
+import Strip from '../components/Strip.astro';
+import { clients, places } from '../people';
+import install from '../assets/disco-v1-install.jpg';
+import { inVertical, name, pinned, verticals } from '../work';
+
+const og = await getImage({ src: install, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const [lead, ...top] = pinned;
+---
+<Base title="Amogh Aradhya, technical producer" description="Amogh Aradhya is a technical producer in Bengaluru who also builds hardware and interactive installations." image={og.src}>
+  <div class="paper">
+    <Masthead front />
+    <main id="main">
+      <div class="cols top">
+        <Story e={lead} size="lead" as="h2" parts />
+        {top.map((e, i) => <Story e={e} size={i === 0 ? 'big' : 'side'} as="h2" />)}
+      </div>
+
+      {verticals.map(({ id, data }) => {
+        const onTop = inVertical(id).filter((e) => pinned.includes(e));
+        const rest = inVertical(id).filter((e) => !pinned.includes(e) && !e.data.beside);
+        return (
+          <section class="head">
+            <h2><a href={`/${id}/`}>{data.title}</a></h2>
+            <p>{data.line}{onTop.length > 0 && <> Also here: {onTop.map((e, i) => <>{i > 0 && ' and '}<a href={`/work/${e.id}/`}>{name(e)}</a></>)}.</>}</p>
+            <div class:list={['cols', data.layout, { feature: data.layout === 'half' }]} style={`--r:${Math.max(1, rest.length + data.also.length + (data.photo ? 1 : 0) - 2)}`}>
+              {rest.map((e, i) => (
+                <>
+                  {data.layout === 'packed' && e.data.cover ? <Strip e={e} /> : <Story e={e} size={['two', 'half'].includes(data.layout) || (data.layout === 'feature' && i === 0) ? 'big' : undefined} pic={i === 0} />}
+                  {i === 0 && data.photo && <Photo photo={data.photo} />}
+                </>
+              ))}
+              {data.also.map((a) => <div class="also"><h3><a href={`/${id}/#hire`}>{a.title}</a></h3><p>{a.text} {a.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p></div>)}
+            </div>
+          </section>
+        );
+      })}
+
+      <section class="head" id="classifieds">
+        <h2>Classifieds</h2>
+        <p>What I can do for you.</p>
+        <ul class="ads">
+          {verticals.flatMap(({ id, data }) => [
+            ...data.does.map((d) => <li><h3>{d}</h3><p><a href={`/${id}/#hire`}>{data.title}</a></p></li>),
+            ...data.also.map((a) => <li><h3>{a.title}</h3><p><a href={`/${id}/#hire`}>{data.title}</a></p></li>),
+          ])}
+          <li><h3>Something else?</h3><p><a href="https://instagram.com/amg.init">Ask me on Instagram</a></p></li>
+        </ul>
+      </section>
+
+      <section class="head" id="worked-with">
+        <h2>Worked with</h2>
+        <p>I used to write code for a living. These days it's mostly production and hardware.</p>
+        <Logos people={clients} cols={7} />
+      </section>
+      <section class="head places">
+        <h2>Pop-up cities and residencies</h2>
+        <Logos people={places} />
+      </section>
+    </main>
+    <footer class="head">
+      <h2>Contact</h2>
+      <p><a href="https://instagram.com/amg.init">Message me on Instagram</a>. I'm also on <a href="https://www.linkedin.com/in/amogh-aradhya">LinkedIn</a>, <a href="https://x.com/AmoghAmg">X</a>, <a href="https://www.youtube.com/@djamg">YouTube</a> and <a href="https://github.com/djamg">GitHub</a>.</p>
+    </footer>
+  </div>
+</Base>
+<style>
+  .also h3 { font-size: 1.8rem; line-height: 1.1; margin-bottom: 0.4rem; }
+  #worked-with, .places { padding-bottom: 2.2rem; }
+  .ads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .ads { grid-template-columns: minmax(0, 1fr); } }
+  /* Two columns: Devcon and the third pin on the left, the second pin on the right. */
+  @media (min-width: 1001px) {
+    .top { --n: 2; grid-template-rows: auto 1fr; }
+    .top > :global(:nth-child(2)) { grid-area: 1 / 2 / 3 / 3; }
+  }
+  @media (min-width: 641px) and (max-width: 1000px) { .top > :global(:first-child) { grid-column: 1 / -1; } }
+</style>

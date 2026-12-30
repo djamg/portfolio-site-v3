@@ -1,0 +1,19 @@
+---
+// Only shown while running `npm run dev`, to compare colours. Never built.
+const options = [['', 'Cream'], ['white', 'White'], ['black', 'Dark']];
+---
+<div class="colours">Paper: {options.map(([v, l]) => <button type="button" data-v={v}>{l}</button>)}</div>
+<script>
+  const set = (v: string) => {
+    document.documentElement.dataset.c = v;
+    localStorage.setItem('c', v);
+    document.querySelectorAll<HTMLButtonElement>('.colours button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  };
+  document.querySelectorAll<HTMLButtonElement>('.colours button').forEach((b) => b.addEventListener('click', () => set(b.dataset.v ?? '')));
+  set(localStorage.getItem('c') ?? '');
+</script>
+<style>
+  .colours { position: fixed; right: 12px; bottom: 12px; padding: 8px 10px; background: #333; color: #fff; font: 14px/1.4 Arial, sans-serif; }
+  button { margin-left: 4px; padding: 5px 9px; border: 0; background: #555; color: #fff; font: inherit; cursor: pointer; }
+  button[aria-pressed='true'] { background: #fff; color: #111; }
+</style>

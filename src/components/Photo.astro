@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { photo: NonNullable<CollectionEntry<'verticals'>['data']['photo']> }
+const { photo } = Astro.props;
+---
+<figure>
+  <Image src={photo.src} alt={photo.alt} widths={[480, 900, 1400]} sizes="(max-width: 640px) 100vw, 50vw" />
+  <figcaption>{photo.caption} {photo.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</figcaption>
+</figure>
+<style>
+  figure :global(img) { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  :global(.packed) figure :global(img) { aspect-ratio: 4 / 3; }
+</style>

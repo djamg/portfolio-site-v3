@@ -1,0 +1,69 @@
+:root {
+  --page: #f4f0e6; --ink: #141414; --red: #b3121a;
+  --body: 'Charis SIL', Charter, Georgia, serif;
+  --tile: #fff; --tile-dark: #111;
+  --gap: 2.2rem;
+  --grain: url('../assets/paper.svg');
+}
+/* Paper colours being compared. Keep one, delete the rest. */
+:root[data-c='white'] { --page: #fff; }
+:root[data-c='black'] { --page: #211d19; --ink: #e9dfcb; --red: #ee7362; --tile: #e6dcc7; --tile-dark: #161310; --grain: url('../assets/paper-dark.svg'); color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page) var(--grain) 0 0 / 600px; color: var(--ink); font: 1.0625rem/1.5 var(--body); }
+h1, h2, h3, p, figure, ul { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+/* Photos take on the paper, as if printed on it. Logos stay clean. */
+:root:not([data-c='black']) :is(.pic, .cover, figure) img { mix-blend-mode: multiply; }
+/* On dark paper the shadows turn into the paper, and nothing is brighter than the ink. */
+:root[data-c='black'] :is(.pic, .cover, figure) img { mix-blend-mode: screen; filter: contrast(1.18) brightness(0.8) saturate(1.1); }
+figcaption { font-size: 0.95rem; line-height: 1.4; margin-top: 0.35rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--page); padding: 0.5rem 1rem; z-index: 1; }
+
+.paper { max-width: 1440px; margin: 0 auto; padding: 0.5rem clamp(1.25rem, 6.5vw, 7rem) 3.5rem; }
+
+/* Columns with a rule between them. The outer rules fall outside the box and are clipped. */
+.cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--gap); margin: 0 -8px; padding: 1.1rem 8px 1.8rem; overflow: clip; overflow-clip-margin: content-box 8px; }
+.cols > * { position: relative; min-width: 0; }
+.cols > *::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--gap) / -2); border-left: 1px solid; }
+.cols > *::after { content: ''; position: absolute; left: 0; right: 0; top: calc(var(--gap) / -2); border-top: 1px solid; }
+
+/* A section heading hanging from a thick rule. */
+.head { border-top: 4px solid; padding-top: 0.5rem; scroll-margin-top: 1rem; }
+.head h2 { font-size: clamp(2.1rem, 3.8vw, 3.4rem); line-height: 1.15; letter-spacing: -0.02em; }
+
+/* Small ads. */
+.ads { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 0.8rem; }
+.ads > * { border: 1px solid; padding: 0.8rem 0.9rem 0.9rem; }
+.ads h2, .ads h3 { font-size: 1.45rem; line-height: 1.2; margin-bottom: 0.4rem; }
+.ads ul { padding-left: 1.1rem; }
+
+/* A wide story along the bottom of a section. */
+.packed > .strip { order: 1; grid-column: 1 / -1; }
+/* `layout` of a section: three equal columns, two, or one wide story with the rest beside it. */
+.two { --n: 2; }
+@media (min-width: 1001px) {
+  .feature { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(var(--r, 1), auto) 1fr; }
+  .feature > :first-child { grid-row: 1 / -1; }
+  .half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Keeps the upright rule unbroken between the stacked stories. */
+  .feature > :nth-child(n + 2):not(:last-child)::before { bottom: calc(var(--gap) / -2); }
+  .feature > :nth-child(n + 3)::before { top: calc(var(--gap) / -2); }
+  /* Story, picture, story, story: the first two are tall, the others stack between them. */
+  .packed { grid-template-rows: auto 1fr; }
+  .packed > :nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
+  .packed > :nth-child(2) { grid-area: 1 / 3 / 3 / 4; }
+  .packed > :nth-child(3) { grid-area: 1 / 2 / 2 / 3; }
+  .packed > :nth-child(n + 4):not(.strip) { grid-area: 2 / 2 / 3 / 3; }
+  .packed > :nth-child(3)::before { bottom: calc(var(--gap) / -2); }
+  .packed > :nth-child(n + 4):not(.strip)::before { top: calc(var(--gap) / -2); }
+}
+@media (max-width: 1000px) { .cols { --n: 2; } }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .feature > :first-child, .half > :last-child:nth-child(even), .three > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) { .cols { --n: 1; } }

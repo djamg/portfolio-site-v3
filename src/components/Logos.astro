@@ -1,0 +1,53 @@
+---
+// Names link to the organisation, project names link to the project page.
+import { logo, type Person } from '../people';
+import { find, name } from '../work';
+interface Props { people: Person[]; cols?: number }
+const list = Astro.props.people.map((p) => {
+  const project = find(p.project);
+  if (p.project && !project) throw new Error(`${p.name}: no project called "${p.project}"`);
+  const more = (p.more ?? []).map((id) => {
+    const w = find(id);
+    if (!w) throw new Error(`${p.name}: no project called "${id}"`);
+    return w;
+  });
+  return { ...p, img: logo(p), work: project, others: more };
+});
+---
+<ul class="logos" style={`--cols:${Astro.props.cols ?? 4}`}>
+  {list.map((p) => {
+    const Tile = p.url ? 'a' : 'div';
+    // The logo repeats the link under it, so screen readers skip it. A name on its own is the link.
+    const link = p.url ? (p.img ? { href: p.url, tabindex: -1, 'aria-hidden': 'true' } : { href: p.url }) : {};
+    return (
+      <li id={p.id}>
+        <Tile class:list={['logo', { dark: p.dark }]} {...link}>
+          {p.img ? <img src={p.img.src} width={p.img.width} height={p.img.height} alt="" loading="lazy" /> : <strong>{p.name}</strong>}
+        </Tile>
+        {p.img && <p class="who">{p.url ? <a href={p.url}>{p.name}</a> : p.name}</p>}
+        {p.title && <p>{p.title}</p>}
+        {p.work && <p><a href={`/work/${p.work.id}/`}>{p.projectLabel ?? name(p.work)}</a></p>}
+        {p.others.map((w) => <p><a href={`/work/${w.id}/`}>{name(w)}</a></p>)}
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .logos { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .logo { height: 7rem; display: flex; align-items: center; justify-content: center; padding: 0.8rem 1rem; margin-bottom: 0.5rem; background: var(--tile); color: #111; border: 1px solid #bbb; text-align: center; text-decoration: none; }
+  a.logo strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  /* For logos that only come in white. */
+  .dark { background: var(--tile-dark); border-color: #555; }
+  .logo img { min-width: 0; width: 10rem; height: 100%; max-height: 4.8rem; object-fit: contain; }
+  /* Logos with a white background of their own blend into the cream tile. */
+  :global([data-c='black']) .logo:not(.dark) { border-color: var(--tile); }
+  :global([data-c='black']) .logo:not(.dark) img { mix-blend-mode: multiply; }
+  .logo strong { font-size: 1.3rem; line-height: 1.15; }
+  li p { font-size: 1rem; line-height: 1.4; }
+  .who { font-weight: 700; }
+  /* Marks the one you arrived at from a project page. */
+  li { scroll-margin: 6rem; }
+  li:target .logo { outline: 3px solid var(--red); outline-offset: 3px; }
+  @media (max-width: 1100px) { .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 800px) { .logos { grid-template-columns: 1fr 1fr; gap: 1.3rem 0.8rem; } .logo { height: 6rem; } }
+</style>

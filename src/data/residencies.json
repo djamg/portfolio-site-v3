@@ -1,0 +1,6 @@
+[
+  { "id": "edge-city", "name": "Edge City", "url": "https://www.edgecity.live/", "logo": "edge-city.svg", "project": "blocktrain-2", "back": "Organised with" },
+  { "id": "mushenzhen", "name": "MuShenzhen", "url": "https://mushenzhen.xyz/", "title": "My first circuit board came out of this one", "logo": "mushenzhen.svg", "dark": true, "project": "mushenzhen", "more": ["bathroom-nightclub"], "back": "The board was made at" },
+  { "id": "network-school", "name": "Network School", "url": "https://ns.com/", "logo": "network-school.svg" },
+  { "id": "jagriti-yatra", "name": "Jagriti Yatra", "url": "https://www.jagritiyatra.com/", "logo": "jagriti-yatra.webp", "project": "blocktrain", "projectLabel": "Inspired BlockTrain", "back": "Inspired by" }
+]

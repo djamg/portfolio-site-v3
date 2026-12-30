@@ -1,0 +1,16 @@
+---
+// A story across the full width of a section, or two side by side when another one is `beside` it.
+import Story from './Story.astro';
+import { besides, type Work } from '../work';
+interface Props { e: Work; as?: 'h2' | 'h3' }
+const { e, as } = Astro.props;
+const next = besides(e.id);
+---
+{next.length === 0 ? <Story e={e} size="strip" as={as} /> : (
+  <div class="cols two strip duo">{[e, ...next].map((s) => <Story e={s} size="big" as={as} />)}</div>
+)}
+<style>
+  /* Draws its own rule on top, because the usual one is clipped here. */
+  .cols.two.duo { margin: calc(var(--gap) / -2) 0 0; padding: calc(var(--gap) / 2) 0 0; border-top: 1px solid; }
+  .cols.two.duo :global(.pic img) { aspect-ratio: 16 / 9; }
+</style>

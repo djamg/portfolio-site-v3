@@ -1,0 +1,99 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Keys from '../../components/Keys.astro';
+import Links from '../../components/Links.astro';
+import Masthead from '../../components/Masthead.astro';
+import Route from '../../components/Route.astro';
+import Story from '../../components/Story.astro';
+import { peopleFor } from '../../people';
+import { everything, find, headline, inVertical, madeFor, name, partsOf, verticals } from '../../work';
+
+export function getStaticPaths() {
+  return everything.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const parent = find(data.partOf);
+const parts = [...partsOf(entry.id), ...madeFor(entry.id)];
+const whole = find(data.madeFor);
+const vertical = verticals.find((v) => v.id === data.vertical)!;
+const others = (parent ? partsOf(parent.id) : inVertical(data.vertical)).filter((e) => e.id !== entry.id);
+const tall = data.cover && data.cover.height >= data.cover.width;
+const { Content } = await render(entry);
+const og = data.cover && (await getImage({ src: data.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }));
+---
+<Base title={`${data.title} - Amogh Aradhya`} description={data.summary} image={og?.src}>
+  <div class="paper">
+    <Masthead section={data.vertical} />
+    <main id="main" class="page">
+      <article>
+        <h1>{headline(entry)}</h1>
+        <p class="where"><b>{data.title}</b>, {parent ? <>part of <a href={`/work/${parent.id}/`}>{name(parent)}</a></> : <>in <a href={`/${vertical.id}/`}>{vertical.data.title}</a></>}{whole && <>, part of <a href={`/work/${whole.id}/`}>{name(whole)}</a></>}{data.date && `. ${data.date}`}</p>
+        <div class:list={['body', { tall }]}>
+          {data.cover && (
+            <figure class="cover">
+              <Image src={data.cover} alt={data.coverAlt ?? ''} widths={[480, 900, 1400]} sizes={tall ? '(max-width: 640px) 100vw, 35vw' : '(max-width: 1000px) 100vw, 70vw'} loading="eager" />
+              {data.coverCaption && <figcaption>{data.coverCaption}</figcaption>}
+            </figure>
+          )}
+          {data.visual && <div class="cover">{data.visual === 'keys' ? <Keys /> : <Route />}</div>}
+          <div class="prose"><Content /></div>
+        </div>
+        {parts.length > 0 && <div class="cols parts" style={parts.length === 1 && '--n:1'}>{parts.map((p) => <Story e={p} as="h2" on={entry.id} />)}</div>}
+        {data.gallery.length > 0 && (
+          <div class="photos">
+            {data.gallery.map((g) => <figure><Image src={g.src} alt={g.alt} widths={[400, 900]} sizes="(max-width: 640px) 50vw, 25vw" /><figcaption>{g.caption}</figcaption></figure>)}
+          </div>
+        )}
+      </article>
+      <aside>
+        {(data.status || data.built.length > 0 || data.link || peopleFor(entry.id).length > 0) && (
+          <div class="box">
+            {data.link && <p><a href={data.link.href}>{data.link.label}</a></p>}
+            {peopleFor(entry.id).map((p) => <p>{p.back} <a href={`/#${p.id}`}>{p.backName ?? p.name}</a>.</p>)}
+            {data.press.length > 0 && <p>Written about in {data.press.map((a, i) => <>{i > 0 && ' and '}<a href={a.href}>{a.label}</a></>)}.</p>}
+            {data.status && <p>{data.status}</p>}
+            {data.built.length > 0 && <p>Made with {data.built.join(', ')}.</p>}
+          </div>
+        )}
+        {others.length > 0 && (
+          <div class="more">
+            <h2>{parent ? `Also in ${name(parent)}` : `More ${vertical.data.title.toLowerCase()}`}</h2>
+            {others.map((e) => <p><a href={`/work/${e.id}/`}>{headline(e)}</a></p>)}
+          </div>
+        )}
+      </aside>
+    </main>
+    <footer class="head"><p>I'm on <Links />.</p></footer>
+  </div>
+</Base>
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.2rem; padding: 1.6rem 0 2.4rem; }
+  aside { border-left: 1px solid; padding-left: 1.1rem; }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 4.6rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+  .where { margin: 0.9rem 0 1.2rem; padding-bottom: 0.7rem; border-bottom: 1px solid; }
+  .cover { margin-bottom: 1.3rem; }
+  .cover :global(img) { width: 100%; }
+  .prose { columns: 2; column-gap: 2.2rem; column-rule: 1px solid; }
+  .tall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.2rem; }
+  .tall .prose { columns: auto; }
+  .prose :global(p), .prose :global(ul) { margin: 0 0 0.9rem; hyphens: auto; }
+  .prose :global(ul) { padding-left: 1.1rem; }
+  .prose :global(li) { margin-bottom: 0.35rem; break-inside: avoid; }
+  .prose :global(h2) { font-size: 1.25rem; line-height: 1.25; margin: 1.2rem 0 0.4rem; break-after: avoid; }
+  .parts { --n: 2; border-top: 1px solid; }
+  .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; padding-top: 1.2rem; border-top: 1px solid; align-items: start; }
+  .photos :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .box { border: 1px solid; padding: 0.8rem 0.9rem; margin-bottom: 1.6rem; }
+  .box p + p { margin-top: 0.6rem; }
+  .more h2 { font-size: 1.25rem; line-height: 1.2; border-top: 4px solid; padding-top: 0.5rem; }
+  .more p { padding: 0.6rem 0; border-bottom: 1px solid; line-height: 1.35; }
+  @media (max-width: 1000px) {
+    .page { grid-template-columns: minmax(0, 1fr); }
+    aside { border-left: 0; padding-left: 0; }
+    .photos { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) { .prose { columns: auto; } .tall { display: block; } .parts { --n: 1; } }
+</style>

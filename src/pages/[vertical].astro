@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Links from '../components/Links.astro';
+import Masthead from '../components/Masthead.astro';
+import Photo from '../components/Photo.astro';
+import Story from '../components/Story.astro';
+import Strip from '../components/Strip.astro';
+import { inVertical, verticals } from '../work';
+
+export function getStaticPaths() {
+  return verticals.map((v) => ({ params: { vertical: v.id }, props: { v } }));
+}
+const { v: { id, data } } = Astro.props;
+---
+<Base title={`${data.title} - Amogh Aradhya`} description={data.line}>
+  <div class="paper">
+    <Masthead section={id} />
+    <main id="main">
+      <header><h1>{data.title}</h1><p>{data.line}</p></header>
+      <div class:list={['cols', data.layout === 'half' ? 'two' : data.layout === 'packed' ? 'packed' : 'feature']} style={`--r:${Math.max(1, inVertical(id).length - 2)}`}>
+        {inVertical(id).filter((e) => !e.data.beside).map((e, i) => (
+          <>
+            {data.layout === 'packed' && e.data.cover ? <Strip e={e} as="h2" /> : <Story e={e} size="big" as="h2" parts />}
+            {i === 0 && data.layout === 'packed' && data.photo && <Photo photo={data.photo} />}
+          </>
+        ))}
+      </div>
+      {(data.does.length > 0 || data.also.length > 0) && (
+        <div class="head" id="hire">
+          <div class="ads">
+            {data.does.length > 0 && <section><h2>I can help you</h2><ul>{data.does.map((d) => <li>{d}</li>)}</ul></section>}
+            {data.tell.length > 0 && <section><h2>Get in touch</h2><p><a href="https://instagram.com/amg.init">Message me on Instagram</a> with:</p><ul>{data.tell.map((d) => <li>{d}</li>)}</ul></section>}
+            {data.also.map((a) => <section><h2>{a.title}</h2><p>{a.text}</p>{a.links.map((l) => <p><a href={l.href}>{l.label}</a></p>)}</section>)}
+          </div>
+        </div>
+      )}
+    </main>
+    <footer class="head"><p>I'm on <Links />.</p></footer>
+  </div>
+</Base>
+<style>
+  header { padding: 1.6rem 0 0.9rem; border-bottom: 1px solid; }
+  h1 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.03em; }
+  header p { font-size: 1.25rem; line-height: 1.35; margin-top: 0.6rem; }
+</style>

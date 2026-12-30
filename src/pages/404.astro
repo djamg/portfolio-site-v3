@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+---
+<Base title="Page not found - Amogh Aradhya" description="This page doesn't exist.">
+  <div class="paper">
+    <Masthead />
+    <main id="main">
+      <h1>This page isn't here</h1>
+      <p>Everything I've made is on <a href="/">the front page</a>.</p>
+    </main>
+  </div>
+</Base>
+<style>
+  main { padding-top: 1.6rem; }
+  h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 0.7rem; }
+</style>

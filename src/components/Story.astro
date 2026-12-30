@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Keys from './Keys.astro';
+import Route from './Route.astro';
+import { find, headline, name, partsOf, type Work } from '../work';
+interface Props { e: Work; size?: 'lead' | 'big' | 'side' | 'strip'; as?: 'h2' | 'h3'; parts?: boolean; pic?: boolean; on?: string }
+const { e, size, as: H = 'h3', parts = false, pic = true } = Astro.props;
+const { data } = e;
+// Left out on the page of the project it was made for.
+const whole = data.madeFor !== Astro.props.on ? find(data.madeFor) : undefined;
+---
+<article class:list={['story', size]}>
+  {pic && data.cover && <a class="pic" href={`/work/${e.id}/`} tabindex="-1" aria-hidden="true"><Image src={data.cover} alt="" widths={[480, 900]} sizes="(max-width: 640px) 100vw, 45vw" loading="eager" /></a>}
+  <H><a href={`/work/${e.id}/`}>{headline(e)}</a></H>
+  <p><b>{data.title}.</b> {data.summary}{whole && <> Part of <a href={`/work/${whole.id}/`}>{name(whole)}</a>.</>}</p>
+  {size === 'big' && H === 'h3' && data.more && <p class="more">{data.more}</p>}
+  {data.visual && <div class="graphic">{data.visual === 'keys' ? <Keys /> : <Route />}</div>}
+  {parts && partsOf(e.id).length > 0 && <div class="parts">{partsOf(e.id).map((p) => (
+    <div class="part"><h3><a href={`/work/${p.id}/`}>{headline(p)}</a></h3><p><b>{p.data.title}.</b> {p.data.summary}</p></div>
+  ))}</div>}
+</article>
+<style>
+  h2, h3 { font-size: 1.8rem; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 0.4rem; text-wrap: balance; }
+  h2 a, h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+  .big h2, .big > h3, .side h2, .strip > h2, .strip > h3 { font-size: clamp(2.1rem, 3.6vw, 3.3rem); line-height: 1.06; letter-spacing: -0.02em; }
+  .lead h2 { font-size: clamp(2.4rem, 5.8vw, 5rem); line-height: 1; letter-spacing: -0.025em; }
+  .lead > p { font-size: 1.25rem; line-height: 1.45; }
+  .pic { display: block; margin-bottom: 0.7rem; }
+  .pic :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .more { margin-top: 0.7rem; }
+  .graphic { margin-top: 0.9rem; }
+  .strip .pic :global(img) { aspect-ratio: 5 / 2; }
+  /* Picture on the left, words on the right. */
+  @media (min-width: 1001px) {
+    .strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--gap); }
+    .strip .pic { grid-row: 1 / 3; margin: 0; }
+    .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; column-gap: 1.2rem; }
+    .side .pic { grid-row: 1 / 3; margin: 0; }
+    .side h2 { font-size: clamp(1.9rem, 2.5vw, 2.3rem); }
+  }
+  @media (min-width: 641px) { .lead .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; } }
+  .part { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid; }
+</style>
