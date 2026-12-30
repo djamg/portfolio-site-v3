@@ -51,7 +51,7 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
           <section class="posts">
             <h2>My posts on X</h2>
             <div style={`--p:${Math.min(data.posts.length, 2)}`}>
-              {data.posts.map((p) => <blockquote><p>{p.text}</p><footer><a href={`https://x.com/AmoghAmg/status/${p.id}`}>{p.day}, on X</a></footer></blockquote>)}
+              {data.posts.map((p) => <blockquote data-post={p.id}><p>{p.text}</p><footer><a href={`https://x.com/AmoghAmg/status/${p.id}`}>{p.day}, on X</a></footer></blockquote>)}
             </div>
           </section>
         )}
@@ -77,6 +77,32 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
     <footer class="head"><p>I'm on <Links />.</p></footer>
   </div>
 </Base>
+<script>
+  // Swaps each quote for X's own embed when it comes near the screen. The quote stays if X is blocked.
+  type X = { ready: (f: (x: X) => void) => void; widgets: { createTweet: (id: string, el: HTMLElement, o: object) => Promise<HTMLElement | undefined> } };
+  const w = window as unknown as { twttr?: X };
+  let script: Promise<X> | undefined;
+  const load = () => (script ??= new Promise((done, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://platform.twitter.com/widgets.js';
+    s.onload = () => w.twttr!.ready(done);
+    s.onerror = fail;
+    document.head.append(s);
+  }));
+  const near = new IntersectionObserver((seen) => seen.filter((e) => e.isIntersecting).forEach(async ({ target }) => {
+    near.unobserve(target);
+    const quote = target as HTMLElement;
+    const spot = document.createElement('div');
+    const dark = document.documentElement.dataset.c === 'black';
+    try {
+      const x = await load();
+      quote.before(spot);
+      const post = await x.widgets.createTweet(quote.dataset.post!, spot, { dnt: true, conversation: 'none', theme: dark ? 'dark' : 'light' });
+      if (post) quote.remove(); else spot.remove();
+    } catch { spot.remove(); }
+  }), { rootMargin: '400px' });
+  document.querySelectorAll('[data-post]').forEach((q) => near.observe(q));
+</script>
 <style>
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.2rem; padding: 1.6rem 0 2.4rem; }
   aside { border-left: 1px solid; padding-left: 1.1rem; }
@@ -96,8 +122,9 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
   .photos :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
   .posts { margin-top: 1.6rem; padding-top: 0.6rem; border-top: 1px solid; }
   .posts h2 { font-size: 1.25rem; line-height: 1.25; }
-  .posts div { display: grid; grid-template-columns: repeat(var(--p), minmax(0, 1fr)); gap: 1.2rem 2.2rem; margin-top: 0.8rem; }
-  .posts blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid; overflow-wrap: anywhere; }
+  .posts > div { columns: var(--p); column-gap: 2.2rem; margin-top: 0.8rem; }
+  .posts > div > :global(*) { break-inside: avoid; margin-bottom: 1.2rem !important; }
+  .posts blockquote { margin: 0 0 1.2rem; padding-left: 0.9rem; border-left: 3px solid; overflow-wrap: anywhere; }
   .posts blockquote p { font-size: 1.25rem; line-height: 1.4; font-style: italic; }
   .posts footer { margin-top: 0.4rem; }
   .box { border: 1px solid; padding: 0.8rem 0.9rem; margin-bottom: 1.6rem; }
@@ -109,5 +136,5 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
     aside { border-left: 0; padding-left: 0; }
     .photos { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 640px) { .prose { columns: auto; } .tall { display: block; } .posts div { --p: 1 !important; } .parts { --n: 1; } }
+  @media (max-width: 640px) { .prose { columns: auto; } .tall { display: block; } .posts > div { --p: 1 !important; } .parts { --n: 1; } }
 </style>
