@@ -24,6 +24,7 @@ One Markdown file each in `src/content/work/`. Copy an existing one.
   It stays in its own section.
 - `beside`: puts it next to another project at the same size, e.g. `beside: blocktrain`. Only in `packed` sections.
 - `press`: articles by other people, linked in the box beside the story
+- `posts`: your posts on X about it, quoted under the story. `text`, `day` and `id`, the number at the end of the post's link.
 - `date`: optional free text. Leave it out and no date is shown.
 
 ## Worked with, and pop-up cities

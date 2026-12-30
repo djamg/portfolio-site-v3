@@ -8,6 +8,8 @@ date: November 2026
 status: Working
 built: [LilyGO T-Keyboard S3 Pro, Arduino, Python, OSC, QLab]
 visual: keys
+posts:
+  - { text: "Hardware interface for running shows with @QLabApp @lilygo9 for @jagritiyatra built by me :)", day: 25 November 2026, id: "2125574947259191615" }
 ---
 
 In a live show the operator presses GO and the next cue fires. On a normal keyboard that key looks the same whatever is coming. Here the key shows the next cue's number, its name and a thumbnail or waveform.

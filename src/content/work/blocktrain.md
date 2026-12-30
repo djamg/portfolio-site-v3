@@ -24,6 +24,9 @@ gallery:
   - src: ../../assets/blocktrain-music.jpg
     alt: A sunset animation projected onto a sheet in a dark train coach
     caption: "The night I DJed on the train."
+posts:
+  - { text: "Recce with the @devfolio team for Blocktrain", day: 7 September 2025, id: "1964637620790849892" }
+  - { text: "To the best-est thing we pulled off last year 🥂", day: 20 September 2026, id: "2101584425767313602" }
 ---
 
 The first BlockTrain was an Ethereum hackathon held on a train. The idea came partly from Jagriti Yatra, a train journey I've also been on.

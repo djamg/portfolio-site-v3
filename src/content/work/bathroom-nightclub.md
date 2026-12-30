@@ -27,6 +27,8 @@ gallery:
   - src: ../../assets/disco-box.jpg
     alt: A blue box with a yellow lid and a big red button, wired to a pair of small speakers
     caption: The v2 box, 3D printed.
+posts:
+  - { text: "Indiranagar bars needed better bathroom energy. I fixed it 🪩", day: 27 April 2026, id: "2048735217649885514" }
 ---
 
 There's a button on the wall of the bathroom. Press it and the light goes off, the disco light comes on, and a random song plays through the bar's amp. When the song ends the bathroom goes back to normal.

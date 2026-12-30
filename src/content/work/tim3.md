@@ -16,6 +16,8 @@ gallery:
   - src: ../../assets/tim3-web.jpg
     alt: A black web page asking for a task title and a scheduled time, with a red Schedule Now button
     caption: The web page for adding a countdown.
+posts:
+  - { text: "TIM3 - An IoT Timer which syncs with Google Calendar and a custom Web App to countdown to your \"Next Big Thing!\" :D", day: 5 June 2021, id: "1401052139577696258" }
 ---
 
 When someone invites me to a meeting or tags me on an event, the clock picks it up from Google Calendar and counts down to the start.

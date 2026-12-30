@@ -32,6 +32,8 @@ const work = defineCollection({
       link: z.object({ label: z.string(), href: z.string() }).optional(),
       // Articles by other people.
       press: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+      // My posts on X about this: the words, the day and the post's number.
+      posts: z.array(z.object({ text: z.string(), day: z.string(), id: z.string() })).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverCaption: z.string().optional(),

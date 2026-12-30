@@ -47,6 +47,14 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
             {data.gallery.map((g) => <figure><Image src={g.src} alt={g.alt} widths={[400, 900]} sizes="(max-width: 640px) 50vw, 25vw" /><figcaption>{g.caption}</figcaption></figure>)}
           </div>
         )}
+        {data.posts.length > 0 && (
+          <section class="posts">
+            <h2>My posts on X</h2>
+            <div style={`--p:${Math.min(data.posts.length, 2)}`}>
+              {data.posts.map((p) => <blockquote><p>{p.text}</p><footer><a href={`https://x.com/AmoghAmg/status/${p.id}`}>{p.day}, on X</a></footer></blockquote>)}
+            </div>
+          </section>
+        )}
       </article>
       <aside>
         {(data.status || data.built.length > 0 || data.link || peopleFor(entry.id).length > 0) && (
@@ -86,6 +94,12 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
   .parts { --n: 2; border-top: 1px solid; }
   .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; padding-top: 1.2rem; border-top: 1px solid; align-items: start; }
   .photos :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .posts { margin-top: 1.6rem; padding-top: 0.6rem; border-top: 1px solid; }
+  .posts h2 { font-size: 1.25rem; line-height: 1.25; }
+  .posts div { display: grid; grid-template-columns: repeat(var(--p), minmax(0, 1fr)); gap: 1.2rem 2.2rem; margin-top: 0.8rem; }
+  .posts blockquote { margin: 0; padding-left: 0.9rem; border-left: 3px solid; overflow-wrap: anywhere; }
+  .posts blockquote p { font-size: 1.25rem; line-height: 1.4; font-style: italic; }
+  .posts footer { margin-top: 0.4rem; }
   .box { border: 1px solid; padding: 0.8rem 0.9rem; margin-bottom: 1.6rem; }
   .box p + p { margin-top: 0.6rem; }
   .more h2 { font-size: 1.25rem; line-height: 1.2; border-top: 4px solid; padding-top: 0.5rem; }
@@ -95,5 +109,5 @@ const og = data.cover && (await getImage({ src: data.cover, width: 1200, height:
     aside { border-left: 0; padding-left: 0; }
     .photos { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 640px) { .prose { columns: auto; } .tall { display: block; } .parts { --n: 1; } }
+  @media (max-width: 640px) { .prose { columns: auto; } .tall { display: block; } .posts div { --p: 1 !important; } .parts { --n: 1; } }
 </style>

@@ -8,9 +8,6 @@ order: 4
 date: December 2026
 pin: 1
 built: [KiCad, JLCPCB, 3D printing]
-link:
-  label: See the post from the day it arrived
-  href: https://x.com/AmoghAmg/status/2131453100238221776
 cover: ../../assets/board-real.jpg
 coverAlt: A hand holding a green circuit board with a black power module, relays, resistors and screw terminals
 coverCaption: The board, soldered.
@@ -39,6 +36,11 @@ gallery:
   - src: ../../assets/sz-badge.jpg
     alt: A hand holding a small pink device with AMG on its screen, in front of a crowd
     caption: "My badge from Maker Faire."
+posts:
+  - { text: "This should become a permanent city", day: 30 November 2026, id: "2127413304574550419" }
+  - { text: "My first PCB got delivered from @JLCPCB & I assembled it. I accidentally tripped the wall sockets when I plugged it in because of a loose wire.", day: 11 December 2026, id: "2131453100238221776" }
+  - { text: "Demo-ed my project at @Powerhouse_SZ.", day: 12 December 2026, id: "2131808245010637098" }
+  - { text: "3D printed my enclosure", day: 15 December 2026, id: "2132871252159455279" }
 ---
 
 MuShenzhen is a pop-up city for people who make things. I went with one question: how quickly can you go from an idea, or just a prompt, to a product you can hold?

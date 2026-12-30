@@ -11,6 +11,8 @@ built: [Raspberry Pi, Node.js, Brother label printer, Razorpay UPI, Relay lighti
 cover: ../../assets/photobooth.jpg
 coverAlt: A grey and white photobooth with a screen and a large red button, standing on a small table
 coverCaption: The booth.
+posts:
+  - { text: "So happy to see my Retro Photobooth being used by 4000+ people at @atherenergy Community Day", day: 31 August 2026, id: "2094450282113741224" }
 ---
 
 You scan a QR code, pay ₹10 with any UPI app, press the button and pose. There are three seconds to think of something. Then it prints a sticker. Hosts can also make it free. There's no app and no sign-up.

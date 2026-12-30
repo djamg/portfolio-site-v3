@@ -25,6 +25,8 @@ gallery:
   - src: ../../assets/blocktrain-2-singing.jpg
     alt: A packed coach of people singing, one with a fist in the air
     caption: "And then the singing started."
+posts:
+  - { text: "Rails to @EFDevcon ✅", day: 2 November 2026, id: "2116990486741458996" }
 ---
 
 Edge City India was ending in Goa and Devcon was next, in Mumbai. So BlockTrain came back to take people from one to the other. [The first one](/work/blocktrain/) was a hackathon. This one was for the company: food, games and a lot of singing.
