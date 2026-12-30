@@ -5,7 +5,7 @@ const { front, section } = Astro.props;
 ---
 <header class:list={['masthead', { front }]}>
   {front ? <h1>Amogh Aradhya</h1> : <p class="plate"><a href="/">Amogh Aradhya</a></p>}
-  {front && <p class="line">Technical producer between Bangalore, Shenzhen and San Francisco. I also build hardware and installations.</p>}
+  {front && <p class="line">Building hardware and producing experiences between Bangalore, Shenzhen and San Francisco.</p>}
   <nav aria-label="Sections">
     {verticals.map((v) => <a href={`/${v.id}/`} aria-current={v.id === section ? 'true' : undefined}>{v.data.title}</a>)}
     <a href="/#classifieds">Classifieds</a>
